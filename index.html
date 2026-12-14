@@ -40,7 +40,7 @@ button,input,select,textarea{font-family:inherit}
 .mn{flex:1;display:flex;flex-direction:column;min-width:0}
 .tb{height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:10px;background:#fff;flex-shrink:0}
 .bc{display:flex;align-items:center;gap:6px;color:var(--t3)}.bc b{color:var(--text);font-weight:500}.bc svg{width:14px;height:14px}.bc .lk{cursor:pointer}.bc .lk:hover{color:var(--text)}
-.tb .r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tb .r{margin-left:auto;display:flex;align-items:center;gap:8px}.tb .r:empty{display:none}
 .ib{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--t2);border:1px solid transparent;position:relative;cursor:pointer;flex-shrink:0}.ib svg{width:16px;height:16px}.ib:hover{background:#f1f1ee}
 .ib .dt{position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
 .btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:7px;font:500 13px Inter;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;white-space:nowrap}
@@ -241,6 +241,65 @@ textarea.in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
 .paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 32px;font-size:12.5px;box-shadow:0 2px 8px -4px rgba(0,0,0,.1)}
 .paper h3{margin:0 0 4px;font-size:15px}.paper table td{padding:5px 0;border-bottom:1px dashed var(--line);white-space:normal}.paper table td:first-child{color:var(--t3);width:42%;padding-left:0}
 .kbdh{display:flex;justify-content:space-between;padding:5px 0}.kbdh kbd{font:11px Inter;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--t2)}
+
+.mob{display:none!important}
+.pad{padding:16px 24px 24px}
+.rg2{grid-template-columns:1fr 1fr}
+.mlist{display:flex;flex-direction:column}
+.mrow{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line2);background:#fff;cursor:pointer}
+.mrow:active{background:#f6f6f4}.mrow .th{width:64px;height:44px}.mrow .mt{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbk{display:none}
+@media (max-width:820px){
+ .mob{display:grid!important}.dsk{display:none!important}
+ .app{height:100vh;height:100dvh}
+ input,select,textarea,.in{font-size:16px!important}
+ .sb{position:fixed;top:0;bottom:0;left:0;z-index:120;width:270px;transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 0 40px rgba(0,0,0,.25)}
+ .sb.open{transform:none}
+ .sbk{display:block;position:fixed;inset:0;background:rgba(20,20,20,.3);z-index:119}
+ .nv a{padding:9px 8px}.chl{padding:8px 16px}
+ .tb{height:auto;flex-wrap:wrap;padding:8px 10px;gap:6px 8px}
+ .bc{flex:1;min-width:0}.bc>*:not(b){display:none}.bc b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tb .r{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tb .r::-webkit-scrollbar{display:none}
+ .tb .r>.sub{display:none}.tb .bell{order:2}.tb .r>.btn.pr{order:-1}.tb .r:not(:has(*:not(.sub))){display:none}
+ .dg{grid-template-columns:minmax(0,1fr)}.dg>div{min-width:0}.bh{flex-wrap:wrap}
+ .cvn{min-width:0;flex:1}.cvn>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvh .btn{padding:0 9px}.tb .r>*{flex-shrink:0}
+ .menu,.menu.r{position:fixed;left:8px;right:8px;top:auto;bottom:8px;min-width:0;max-height:60vh;border-radius:14px;box-shadow:0 -10px 50px rgba(0,0,0,.3);z-index:140}
+ .mi{padding:11px 10px;font-size:14px}
+ .ph{padding:14px 12px 0;flex-wrap:wrap}.ph h1{font-size:17px}
+ .tabs{padding:0 12px;gap:16px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap;flex-shrink:0}
+ .fl,.bulk{padding:8px 12px;overflow-x:auto;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}.fl>*,.bulk>*{flex-shrink:0}
+ .srch{width:180px}
+ .foot{padding:10px 12px;flex-direction:column;gap:2px}
+ .pad{padding:12px}
+ .board{padding:12px;gap:10px;scroll-snap-type:x mandatory}.col{width:78vw;max-width:300px;scroll-snap-align:start}
+ .kc{cursor:pointer}.kc .nx{width:28px;height:28px;border:1px solid var(--line);border-radius:7px}
+ .dh{padding:14px 12px 0;flex-wrap:wrap;gap:12px}.dh .im{width:96px;height:66px}.dh h1{font-size:16px}
+ .dtot{text-align:left!important;width:100%;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ .meta{gap:4px 12px;font-size:12px}
+ .step{margin:12px 12px 0;overflow-x:auto;scrollbar-width:none}.step div{flex:0 0 auto;min-width:118px}
+ .dg{grid-template-columns:1fr;padding:12px;gap:12px}
+ .kv{grid-template-columns:1fr 1fr}.kv div,.kv div:nth-child(3n){border-right:0}
+ .pg{grid-template-columns:repeat(3,1fr)}.pg div{height:72px}.pg.big{grid-template-columns:1fr 1fr}.pg.big div{height:120px}
+ .box{overflow-x:auto}.pr td{white-space:normal}
+ .pays tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 14px;border-bottom:1px solid var(--line2);align-items:center}.pays td{padding:0!important;border:0!important;width:auto!important;text-align:left!important}.pays td:nth-child(2){text-align:right!important;font-weight:500;white-space:nowrap}.pays td:nth-child(4){grid-column:1/-1}
+ .ibx{display:block;height:100%}.ibx .cl{height:100%;border:0}.ibx.has .cl{display:none}.ibx:not(.has) .cv{display:none}.rp{display:none}
+ .ci .p{max-width:none}
+ .cvh{padding:0 8px;gap:8px}.ms{padding:12px}.mg{max-width:84%}.mg .ph2{width:200px;height:112px}
+ .qr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.qr::-webkit-scrollbar{display:none}.qr span{flex-shrink:0;white-space:nowrap;padding:4px 10px}
+ .cmp{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+ .stage{flex-direction:column;align-items:center;padding:14px 8px 30px;gap:20px}.phn{width:min(360px,100%);height:700px}
+ .cg{grid-template-columns:1fr;padding:12px;gap:12px}.cg>.box{position:static!important}
+ .lnkin{flex-wrap:wrap}.lnkin .btn{width:100%;justify-content:center;height:38px}
+ .carbox{flex-wrap:wrap}.carbox .th{width:100%!important;height:170px!important}
+ .g3{grid-template-columns:1fr 1fr}.mdl .g2,.mdl .g3{grid-template-columns:minmax(0,1fr)}.mdl .fld{grid-column:auto!important}
+ .kpis{grid-template-columns:1fr 1fr}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--line2)}.kpis b{font-size:17px}
+ .rg2{grid-template-columns:1fr}.hb .lb{width:110px}
+ .drw{width:100%}
+ .mdl{max-height:92dvh}.mf{flex-wrap:wrap}.mf>.sub{display:none}
+ .palb{width:94vw}.pal{padding-top:6vh}
+ .toasts{left:10px;right:10px;bottom:10px;align-items:stretch}.toast{max-width:none}
+ .notif{width:auto}
+}
 </style>
 </head>
 <body>
@@ -448,24 +507,24 @@ const F=({l,children,style})=><label className="fld" style={style}><span>{l}</sp
 const Cb=({on,onClick})=><span className={'cb'+(on?' on':'')} onClick={e=>{e.stopPropagation();onClick()}}>{on&&<Ic n="Check" strokeWidth={3}/>}</span>;
 
 function Top({crumbs,children}){
-  const {S,go,mut}=useApp();const [o,setO]=useState(false);const r=useOutside(o,()=>setO(false));
+  const {S,go,mut,setNav}=useApp();const [o,setO]=useState(false);const r=useOutside(o,()=>setO(false));
   const fresh=S.notifs.length&&S.notifs[0].t>S.seenAt;
-  return <div className="tb"><div className="bc">{[[S.org,'deals'],...crumbs].map(([c,to],i,a)=><React.Fragment key={i}>{i>0&&<Ic n="ChevronRight"/>}{i===a.length-1?<b>{c}</b>:<span className={to?'lk':''} onClick={()=>to&&go(to)}>{c}</span>}</React.Fragment>)}</div>
-    <div className="r">{children}
-      <span className="dd" ref={r}><div className="ib" onClick={()=>{setO(!o);if(!o)mut(n=>{n.seenAt=Date.now()})}}><Ic n="Bell"/>{fresh?<i className="dt"/>:null}</div>
+  return <div className="tb"><span className="ib mob" onClick={()=>setNav(true)}><Ic n="Menu"/></span><div className="bc">{[[S.org,'deals'],...crumbs].map(([c,to],i,a)=><React.Fragment key={i}>{i>0&&<Ic n="ChevronRight"/>}{i===a.length-1?<b>{c}</b>:<span className={to?'lk':''} onClick={()=>to&&go(to)}>{c}</span>}</React.Fragment>)}</div>
+    <div className="r">{children}</div>
+      <span className="dd bell" ref={r}><div className="ib" onClick={()=>{setO(!o);if(!o)mut(n=>{n.seenAt=Date.now()})}}><Ic n="Bell"/>{fresh?<i className="dt"/>:null}</div>
         {o&&<div className="menu r notif"><div className="mhd">Уведомления</div>{S.notifs.slice(0,9).map((x,i)=><div key={i} className="mi" onClick={()=>{setO(false);x.go&&go(x.go)}}><Ic n={x.ic} style={{marginTop:2}}/><div><div>{x.tx}</div><div className="sub">{rel(x.t)}</div></div></div>)}</div>}</span>
-    </div></div>
+    </div>
 }
 
 /* ---------- sidebar ---------- */
 function Sidebar({v}){
-  const {S,go,toast,setModal,setPal}=useApp();const [sync,setSync]=useState(null);
+  const {S,go,toast,setModal,setPal,nav,setNav}=useApp();const [sync,setSync]=useState(null);
   const unread=S.convs.filter(c=>c.unread).length;
   const N=[['deals','Сделки','Car',S.deals.filter(d=>d.s<8).length],['board','Логистика','Columns3',S.deals.filter(d=>d.s>=1&&d.s<=7).length],['inbox','Входящие','Inbox',unread||'',1],['clients','Клиенты','Users',new Set(S.deals.map(d=>d.cl)).size],['calc','Расчёт под ключ','Calculator'],['docs','Документы','FileText'],['reports','Отчёты','ChartNoAxesColumn'],['tma','Клиентское приложение','Smartphone']];
   const doSync=k=>{setSync(k);setTimeout(()=>{setSync(null);toast(k==='amo'?'amoCRM: 3 сделки и 2 контакта синхронизированы':k==='gs'?'Google Таблицы: выгрузка обновлена':'Аукционы: подтянуто 412 новых лотов по фильтрам','RefreshCw')},1100)};
-  return <div className="sb">
-    <div className="org" onClick={()=>setModal({t:'settings'})}><div className="lg">{S.org[0]}</div><div style={{minWidth:0}}><b>{S.org}</b><small>{CFG.city} · 4 офиса</small></div><Ic n="ChevronsUpDown" style={{width:14,marginLeft:'auto',color:'var(--t3)',flexShrink:0}}/></div>
-    <div className="sbs" onClick={()=>setPal(true)}><Ic n="Search" style={{width:14}}/>Поиск<kbd>Ctrl K</kbd></div>
+  return <div className={'sb'+(nav?' open':'')}>
+    <div className="org" onClick={()=>{setNav(false);setModal({t:'settings'})}}><div className="lg">{S.org[0]}</div><div style={{minWidth:0}}><b>{S.org}</b><small>{CFG.city} · 4 офиса</small></div><Ic n="ChevronsUpDown" style={{width:14,marginLeft:'auto',color:'var(--t3)',flexShrink:0}}/></div>
+    <div className="sbs" onClick={()=>{setNav(false);setPal(true)}}><Ic n="Search" style={{width:14}}/>Поиск<kbd>Ctrl K</kbd></div>
     <div className="nv">{N.map(([k,t,i,c,r])=><a key={k} className={v===k?'on':''} onClick={()=>go(k)}><Ic n={i}/>{t}{c!==undefined&&c!==''&&<span className={'c'+(r?' r':'')}>{c}</span>}</a>)}</div>
     <div className="sec">Каналы</div>
     <div className="chl" onClick={()=>go('inbox?ch=bot')}><BOT/>{CFG.bot}<i className="st"/></div>
@@ -473,14 +532,14 @@ function Sidebar({v}){
     <div className="chl" onClick={()=>go('inbox?ch=wa')}><WA/>WhatsApp Business<i className="st"/></div>
     <div className="sec">Интеграции</div>
     {[['amo','amoCRM','Database','#2f6feb'],['gs','Google Таблицы','Sheet','#1f8a4c'],['auc','Аукционы JP / Encar','Gavel','var(--t3)']].map(([k,t,i,c])=><div key={k} className="chl" onClick={()=>!sync&&doSync(k)}><Ic n={i} style={{width:15,color:c}}/>{t}{sync===k?<Ic n="LoaderCircle" className="spin"/>:<i className="st"/>}</div>)}
-    <div className="me"><Av m="Виктор" s={26}/><div><div style={{fontWeight:500}}>Виктор К.</div><div className="sub">Руководитель</div></div><span className="ib" style={{marginLeft:'auto'}} onClick={()=>setModal({t:'settings'})}><Ic n="Settings"/></span></div>
+    <div className="me"><Av m="Виктор" s={26}/><div><div style={{fontWeight:500}}>Виктор К.</div><div className="sub">Руководитель</div></div><span className="ib" style={{marginLeft:'auto'}} onClick={()=>{setNav(false);setModal({t:'settings'})}}><Ic n="Settings"/></span></div>
   </div>
 }
 
 /* ---------- deals ---------- */
 const SORTS={upd:['По обновлению',(a,b)=>b.upd-a.upd],sum:['По сумме',(a,b)=>b.sum-a.sum],stage:['По этапу',(a,b)=>b.s-a.s||b.upd-a.upd],id:['По номеру',(a,b)=>b.n-a.n]};
 function Deals({q}){
-  const {S,go,mut,toast,setModal}=useApp();
+  const {S,go,mut,toast,setModal,mob}=useApp();
   const [tab,setTab]=useState(q.s!==undefined?'all':(q.tab||'work'));const [qs,setQs]=useState(q.q||'');
   const [fm,setFm]=useState(q.m||'');const [fc,setFc]=useState('');const [fs,setFs]=useState(q.s??'');const [fp,setFp]=useState('');const [sort,setSort]=useState('upd');const [sel,setSel]=useState([]);
   const match=d=>!qs||[d.id,d.car,d.cl,d.city,d.src,String(d.y)].join(' ').toLowerCase().includes(qs.toLowerCase());
@@ -508,7 +567,8 @@ function Deals({q}){
       {(qs||fm||fc||fs!==''||fp)&&<span className="chip" onClick={reset}><Ic n="X"/>Сбросить</span>}
       <span style={{marginLeft:'auto',display:'flex',gap:8}}><Menu label="" icon="ArrowDownWideNarrow" value={sort} all={null} right onChange={setSort} options={Object.entries(SORTS).map(([v,[l]])=>({v,l}))}/>
         <span className="chip s" onClick={()=>go('board')}><Ic n="Columns3"/>Канбан</span></span></div>}
-    <table><thead><tr><th><Cb on={allSel} onClick={()=>setSel(allSel?[]:rows.map(d=>d.id))}/></th><th className="so" onClick={()=>setSort('id')}>Сделка</th><th>Автомобиль</th><th>Источник</th><th>Клиент</th><th>Канал</th><th className="so" onClick={()=>setSort('stage')}>Этап</th><th>Оплачено</th><th className="so" onClick={()=>setSort('sum')}>Сумма, ₽</th><th></th><th className="so" onClick={()=>setSort('upd')}>Обновлено</th></tr></thead>
+    {mob?<div className="mlist">{rows.map(d=><div key={d.id} className="mrow" onClick={()=>go('deal/'+d.id)}><Thumb img={d.img}/><div style={{flex:1,minWidth:0}}><div className="mt">{d.car}, {d.y}</div><div className="sub" style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}><span className="mono">{d.id}</span> · {d.cl} · {d.city}</div><div style={{display:'flex',gap:8,alignItems:'center',marginTop:5}}><Stage s={d.s}/><span className="sub" style={{whiteSpace:'nowrap'}}>{pct(d)}%</span></div></div><div style={{textAlign:'right',flexShrink:0}}><div style={{fontWeight:500,fontVariantNumeric:'tabular-nums'}}>{fmt(d.sum)}</div><div className="sub">{rel(d.upd)}</div><div style={{marginTop:4}}><Av m={d.m}/></div></div></div>)}</div>
+    :<table><thead><tr><th><Cb on={allSel} onClick={()=>setSel(allSel?[]:rows.map(d=>d.id))}/></th><th className="so" onClick={()=>setSort('id')}>Сделка</th><th>Автомобиль</th><th>Источник</th><th>Клиент</th><th>Канал</th><th className="so" onClick={()=>setSort('stage')}>Этап</th><th>Оплачено</th><th className="so" onClick={()=>setSort('sum')}>Сумма, ₽</th><th></th><th className="so" onClick={()=>setSort('upd')}>Обновлено</th></tr></thead>
     <tbody>{rows.map(d=>{const C=CHI[d.ch];const on=sel.includes(d.id);return <tr key={d.id} className={'cl'+(on?' sel':'')} onClick={()=>go('deal/'+d.id)}>
       <td><Cb on={on} onClick={()=>setSel(p=>p.includes(d.id)?p.filter(x=>x!==d.id):[...p,d.id])}/></td><td className="mono" style={{color:'var(--t2)'}}>{d.id}</td>
       <td><div className="cm"><Thumb img={d.img}/><div><div style={{fontWeight:500}}>{d.car}, {d.y}</div><div className="sub">{d.b}</div></div></div></td>
@@ -516,7 +576,7 @@ function Deals({q}){
       <td><div>{d.cl}</div><div className="sub">{d.city}</div></td>
       <td><span title={CHN[d.ch]}><C/></span></td><td><Stage s={d.s}/></td>
       <td><div className="pay"><div className="bar"><i style={{width:pct(d)+'%'}}/></div><span className="sub">{pct(d)}%</span></div></td>
-      <td style={{fontVariantNumeric:'tabular-nums'}}>{fmt(d.sum)}</td><td><Av m={d.m}/></td><td className="sub">{rel(d.upd)}</td></tr>})}</tbody></table>
+      <td style={{fontVariantNumeric:'tabular-nums'}}>{fmt(d.sum)}</td><td><Av m={d.m}/></td><td className="sub">{rel(d.upd)}</td></tr>})}</tbody></table>}
     {!rows.length&&<div className="empty">Ничего не найдено<div style={{marginTop:10}}><button className="btn" onClick={()=>{reset();setTab('all')}}>Сбросить фильтры</button></div></div>}
     <div className="foot"><span>Показано {rows.length} из {S.deals.length}</span><span>Сумма: {fmt(rows.reduce((a,d)=>a+d.sum,0))} ₽</span></div>
   </div></>}
@@ -530,7 +590,7 @@ function Board(){
   return <>
   <Top crumbs={[['Логистика']]}><Menu label="Менеджер" icon="User" value={fm} onChange={setFm} right options={SALES.map(m=>({v:m,l:m,ic:<Av m={m} s={18}/>}))}/><button className="btn" onClick={()=>setModal({t:'bl'})}><Ic n="Upload"/>Загрузить коносамент</button><button className="btn pr" onClick={()=>go('deals')}><Ic n="Rows3"/>Таблица</button></Top>
   <div className="ct">
-    <div className="ph" style={{display:'flex',alignItems:'baseline',gap:12}}><h1>Логистика</h1><span className="sub">{S.deals.filter(d=>d.s>=1&&d.s<=7).length} авто в пути · от выкупа до выдачи в среднем {avg} дн · перетащите карточку, чтобы сменить этап</span></div>
+    <div className="ph" style={{display:'flex',alignItems:'baseline',gap:12}}><h1>Логистика</h1><span className="sub">{S.deals.filter(d=>d.s>=1&&d.s<=7).length} авто в пути · от выкупа до выдачи в среднем {avg} дн · <span className="dsk">перетащите карточку, чтобы сменить этап</span><span className="mob" style={{display:'inline'}}>→ на карточке переводит на следующий этап</span></span></div>
     <div className="board">{cols.map(s=>{const items=list.filter(d=>d.s===s).sort((a,b)=>b.upd-a.upd);
       return <div className={'col'+(over===s?' over':'')} key={s} onDragOver={e=>{e.preventDefault();setOver(s)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOver(null)}} onDrop={e=>{e.preventDefault();setOver(null);const id=e.dataTransfer.getData('text/plain');if(id)act.stage(id,s)}}>
         <div className="colh"><Ic n={STG[s][1]}/>{STG[s][0]} <span>{items.length}</span></div>
@@ -538,7 +598,7 @@ function Board(){
           <Thumb img={d.img} cls="im"/>
           <div style={{display:'flex',justifyContent:'space-between'}}><span className="mono sub">{d.id}</span>{s<8&&(dd>5?<span className="tag" style={{background:'var(--reds)',color:'var(--red)'}}>{dd} дн на этапе</span>:<span className="tag">{dd?dd+' дн':'сегодня'}</span>)}</div>
           <div className="t" style={{marginTop:3}}>{d.car}, {d.y}</div>
-          <div className="rw"><span className="sub">{d.cl.split(' ')[0]} {(d.cl.split(' ')[1]||'')[0]}.</span><Av m={d.m}/></div>
+          <div className="rw"><span className="sub">{d.cl.split(' ')[0]} {(d.cl.split(' ')[1]||'')[0]}.</span><span style={{display:'flex',gap:6,alignItems:'center'}}>{s<8&&<span className="ib mob nx" title="Следующий этап" onClick={e=>{e.stopPropagation();act.stage(d.id,s+1)}}><Ic n="ArrowRight"/></span>}<Av m={d.m}/></span></div>
           {s===3&&<div className="sub" style={{marginTop:6,display:'flex',gap:5,alignItems:'center'}}><Ic n={d.co==='cn'?'Truck':'Ship'} style={{width:13}}/>{ship(d)+(d.co==='cn'?'':' · ETA '+dm(d.stAt+5*D))}</div>}
         </div>})}
         {!items.length&&<div className="colempty">Перетащите сюда</div>}
@@ -568,8 +628,8 @@ function ChatPanel({conv,compact}){
     :[['Расчёт','Пришлите ссылку на лот или Encar, посчитаю под ключ за пару минут'],['Сроки','От выкупа до выдачи в среднем 30-35 дней, Владивосток быстрее'],['Созвон','Удобно созвониться сегодня? Расскажу по шагам, как всё проходит']];
   let lastDay=null;
   return <div className="cv">
-    {!compact&&<div className="cvh"><span className="av" style={{width:32,height:32,background:colorOf(conv.name),fontSize:12}}>{ini(conv.name)}</span><div><div style={{fontWeight:600}}>{conv.name}</div><div className="sub" style={{display:'flex',gap:5,alignItems:'center'}}>{React.createElement(CHI[conv.ch],{s:13})}{CHN[conv.ch]}{d?` · ${short(d.car)} ${d.id}`:' · новый лид'}</div></div>
-      <div style={{marginLeft:'auto',display:'flex',gap:8,alignItems:'center'}}>{d&&<><span className="sub">Ответственный</span><Av m={d.m}/></>}<button className="btn" title="Позвонить" onClick={()=>act.toast(`Звонок через IP-телефонию: ${d?d.phone:'+7 902 •••-14-77'}`,'Phone')}><Ic n="Phone"/></button>{d&&<button className="btn" onClick={()=>go('deal/'+d.id)}><Ic n="ArrowUpRight"/>Сделка</button>}</div></div>}
+    {!compact&&<div className="cvh"><span className="ib mob" onClick={()=>go('inbox')}><Ic n="ChevronLeft"/></span><span className="av" style={{width:32,height:32,background:colorOf(conv.name),fontSize:12}}>{ini(conv.name)}</span><div className="cvn"><div style={{fontWeight:600}}>{conv.name}</div><div className="sub" style={{display:'flex',gap:5,alignItems:'center'}}>{React.createElement(CHI[conv.ch],{s:13})}{CHN[conv.ch]}{d?` · ${short(d.car)} ${d.id}`:' · новый лид'}</div></div>
+      <div style={{marginLeft:'auto',display:'flex',gap:8,alignItems:'center'}}>{d&&<span className="dsk" style={{display:'flex',gap:8,alignItems:'center'}}><span className="sub">Ответственный</span><Av m={d.m}/></span>}<button className="btn" title="Позвонить" onClick={()=>act.toast(`Звонок через IP-телефонию: ${d?d.phone:'+7 902 •••-14-77'}`,'Phone')}><Ic n="Phone"/></button>{d&&<button className="btn" onClick={()=>go('deal/'+d.id)}><Ic n="ArrowUpRight"/>Сделка</button>}</div></div>}
     <div className="ms" ref={box}>
       {conv.msgs.map(m=>{const sep=!sameDay(m.t,lastDay||0)?daySep(m.t):null;lastDay=m.t;return <React.Fragment key={m.id}>{sep&&<div className="dsep">{sep}</div>}
         {m.f==='e'?<div className="ev"><Ic n="Info"/>{m.text}</div>:
@@ -588,14 +648,14 @@ function ChatPanel({conv,compact}){
 
 /* ---------- inbox ---------- */
 function Inbox({arg,q}){
-  const {S,go,setModal}=useApp();const [ch,setCh]=useState(q.ch||'');
+  const {S,go,setModal,mob}=useApp();const [ch,setCh]=useState(q.ch||'');
   const list=[...S.convs].filter(c=>!ch||c.ch===ch).sort((a,b)=>b.msgs[b.msgs.length-1].t-a.msgs[a.msgs.length-1].t);
   const cur=S.convs.find(c=>c.id===arg)||list[0];
   const d=cur&&cur.deal&&S.deals.find(x=>x.id===cur.deal);
   const cnt=k=>S.convs.filter(c=>c.ch===k&&c.unread).length;
   return <>
   <Top crumbs={[['Входящие']]}><span className="sub">{plural(S.convs.filter(c=>c.unread).length,'диалог','диалога','диалогов')} без ответа</span></Top>
-  <div className="ct" style={{overflow:'hidden'}}><div className="ibx">
+  <div className="ct" style={{overflow:'hidden'}}><div className={'ibx'+(arg?' has':'')}>
     <div className="cl">
       <div className="hd"><span className={'chip '+(ch===''?'on':'s')} onClick={()=>setCh('')}>Все <em>{S.convs.length}</em></span>{['bot','tg','wa'].map(k=><span key={k} className={'chip '+(ch===k?'on':'s')} style={{gap:4}} onClick={()=>setCh(ch===k?'':k)}>{React.createElement(CHI[k],{s:14})}{cnt(k)||''}</span>)}</div>
       {list.map(c=>{const C=CHI[c.ch];const last=c.msgs[c.msgs.length-1];return <div key={c.id} className={'ci'+(cur&&c.id===cur.id?' on':'')} onClick={()=>go('inbox/'+c.id+(ch?'?ch='+ch:''))}>
@@ -605,7 +665,7 @@ function Inbox({arg,q}){
           <div style={{marginTop:3}}><span className="tag mono" style={!c.deal?{background:'var(--ambers)',color:'var(--amber)',fontFamily:'Inter'}:{}}>{c.deal||'новый лид'}</span></div></div></div>})}
       {!list.length&&<div className="empty">Нет диалогов</div>}
     </div>
-    {cur?<ChatPanel conv={cur}/>:<div className="cv"/>}
+    {cur&&(!mob||arg)?<ChatPanel conv={cur}/>:<div className="cv"/>}
     <div className="rp">{cur&&(d?<>
       <div className="sec2"><h4>СДЕЛКА</h4><div style={{display:'flex',gap:10,cursor:'pointer'}} onClick={()=>go('deal/'+d.id)}><Thumb img={d.img} style={{width:64,height:44}}/><div><div style={{fontWeight:600}}>{short(d.car)}, {d.y}</div><div className="mono sub">{d.id}</div></div></div>
         <div style={{marginTop:10}}><Stage s={d.s}/></div></div>
@@ -630,7 +690,7 @@ function Deal({arg}){
   const addPh=()=>pickFiles('image/*',true,async fs=>{for(const f of fs){const u=await readImg(f);if(u)act.photo(d.id,u,f.name.replace(/\.[^.]+$/,'').slice(0,18))}toast(`Добавлено фото: ${fs.length}, клиент видит их в приложении`,'Camera')});
   const T=[['ov','Обзор'],['calc','Расчёт'],['docs','Документы',d.docs.length],['ph','Фото',d.photos.length],['chat','Переписка',conv?conv.msgs.length:0],['hist','История',d.hist.length]];
   const restParts=(()=>{const dlv=CITIES[d.city]??120000;const ins=d.pays[0].a+d.pays[1].a,fr=d.pays[2].a;const cust=d.sum-ins-fr-S.tariffs.labs-S.tariffs.svc-dlv;return [['Автомобиль и аукционные сборы',d.src,ins],['Расходы в стране и фрахт',COUNTRY[d.co],fr],['Таможенная пошлина, сбор, утильсбор','',cust],['СВХ, лаборатория, СБКТС / ЭПТС','',S.tariffs.labs],['Доставка до города',d.city,dlv],['Услуги компании','',S.tariffs.svc]]})();
-  const Pays=()=><table className="pr"><tbody>{d.pays.map((p,i)=><tr key={i}><td>{p.k}</td><td style={{textAlign:'right',fontVariantNumeric:'tabular-nums'}}>{fmt(p.a)} ₽</td><td className="sub" style={{width:70}}>{p.ok?dm(p.t):''}</td>
+  const Pays=()=><table className="pr pays"><tbody>{d.pays.map((p,i)=><tr key={i}><td>{p.k}</td><td style={{textAlign:'right',fontVariantNumeric:'tabular-nums'}}>{fmt(p.a)} ₽</td><td className="sub dsk" style={{width:70}}>{p.ok?dm(p.t):''}</td>
     <td style={{width:220,textAlign:'right'}}>{p.ok?<span className="pill" style={{background:'var(--greens)',color:'var(--green)'}}><Ic n="Check" style={{width:12}}/>Оплачен</span>:<span style={{display:'inline-flex',gap:6,alignItems:'center'}}>{d.s>=p.iv?<span className="pill" style={{background:'var(--ambers)',color:'var(--amber)'}}><Ic n="Clock" style={{width:12}}/>Счёт выставлен</span>:<span className="pill" style={{background:'#f1f1ee',color:'var(--t2)'}}>По графику</span>}<button className="btn sm" onClick={()=>act.pay(d.id,i)}>Оплачено</button></span>}</td></tr>)}</tbody></table>;
   return <>
   <Top crumbs={[['Сделки','deals'],[d.id]]}><button className="btn" onClick={()=>{copy(`https://t.me/${CFG.bot.slice(1)}?start=${d.id}`);toast('Ссылка на статус скопирована, клиент откроет её в Telegram','Link')}}><Ic n="Link"/>Ссылка для клиента</button><button className="btn" onClick={addPh}><Ic n="Camera"/>Добавить фото</button>
@@ -640,7 +700,7 @@ function Deal({arg}){
       <div style={{flex:1}}><div style={{display:'flex',gap:8,alignItems:'center'}}><span className="mono sub">{d.id}</span><Stage s={d.s}/>{d.s<8&&daysOn(d)>5&&<span className="tag" style={{background:'var(--reds)',color:'var(--red)'}}>{daysOn(d)} дн на этапе</span>}</div>
       <h1>{d.car}, {d.y}</h1>
       <div className="meta"><span><Ic n="Hash"/><span className="mono">{d.vin}</span></span><span><Ic n="Gauge"/>{fmt(d.km)} км</span><span><Ic n="Fuel"/>{d.b.split(' · ').slice(1).join(' · ')}</span><span><Ic n="Palette"/>{d.color}</span><span><Ic n="Gavel"/>{d.src}</span></div></div>
-      <div style={{textAlign:'right'}}><div className="sub">Итого под ключ</div><div style={{fontSize:19,fontWeight:600}}>{fmt(d.sum)} ₽</div><div className="sub">оплачено {fmt(paid(d))} ₽</div></div>
+      <div className="dtot" style={{textAlign:'right'}}><div className="sub">Итого под ключ</div><div style={{fontSize:19,fontWeight:600}}>{fmt(d.sum)} ₽</div><div className="sub">оплачено {fmt(paid(d))} ₽</div></div>
     </div>
     <div className="step">{STG.map(([t],i)=><div key={t} title={i===d.s?'Текущий этап':'Перевести на этап «'+t+'»'} className={i<d.s?'d':i===d.s?'c':''} onClick={()=>i!==d.s&&act.stage(d.id,i)}><b>{t}</b>{d.sd[i]?dm(d.sd[i]):'—'}</div>)}</div>
     <div className="tabs" style={{marginTop:14}}>{T.map(([k,t,c])=><a key={k} className={tab===k?'on':''} onClick={()=>setTab(k)}>{t}{c!==undefined&&<span>{c}</span>}</a>)}</div>
@@ -670,22 +730,22 @@ function Deal({arg}){
           <div className="feed">{d.hist.slice(0,6).map((h,i)=><div className="fi" key={i}><div className="ic"><Ic n={h.ic}/></div><div className="tx"><b>{h.who}</b> {h.tx}<div className="sub">{rel(h.t)}</div></div></div>)}</div></div>
       </div>
     </div>}
-    {tab==='calc'&&<div style={{padding:'16px 24px',maxWidth:760}}><div className="box"><div className="bh">Расчёт под ключ <span className="sub">зафиксирован при выкупе</span></div>
+    {tab==='calc'&&<div className="pad" style={{maxWidth:760}}><div className="box"><div className="bh">Расчёт под ключ <span className="sub">зафиксирован при выкупе</span></div>
       <table className="brk"><tbody>{restParts.map(r=><tr key={r[0]}><td>{r[0]}{r[1]&&<span className="sub">{r[1]}</span>}</td><td>{fmt(r[2])} ₽</td></tr>)}<tr className="tot"><td>Итого под ключ</td><td>{fmt(d.sum)} ₽</td></tr></tbody></table></div>
       <div className="box" style={{marginTop:16}}><div className="bh">График платежей</div><Pays/></div></div>}
-    {tab==='docs'&&<div style={{padding:'16px 24px',maxWidth:900}}><div className="box"><div className="bh">Документы <button className="btn sm" onClick={()=>setModal({t:'doc',deal:d.id})}><Ic n="Upload"/>Загрузить</button></div>
+    {tab==='docs'&&<div className="pad" style={{maxWidth:900}}><div className="box"><div className="bh">Документы <button className="btn sm" onClick={()=>setModal({t:'doc',deal:d.id})}><Ic n="Upload"/>Загрузить</button></div>
       <table className="pr"><tbody>{d.docs.map(x=><tr key={x.id} className="cl" onClick={()=>setModal({t:'docview',deal:d.id,doc:x.id})}><td><span style={{display:'flex',gap:8,alignItems:'center'}}><Ic n="FileText" style={{width:16,color:'var(--t3)'}}/>{x.name}</span></td><td className="sub">{DOCTY[x.ty]}</td><td className="sub">{x.by}</td><td className="sub">{dm(x.t)}</td><td style={{width:150}}><span className="pill" style={{background:'var(--greens)',color:'var(--green)'}}><Ic n="Eye" style={{width:12}}/>Виден клиенту</span></td></tr>)}</tbody></table></div></div>}
-    {tab==='ph'&&<div style={{padding:'16px 24px'}}><div className="box"><div className="bh">Фото <span className="sub">{d.photos.length} шт · видны клиенту в приложении</span></div>
+    {tab==='ph'&&<div className="pad"><div className="box"><div className="bh">Фото <span className="sub">{d.photos.length} шт · видны клиенту в приложении</span></div>
       <div className="pg big">{d.photos.map((p,i)=><div key={i} style={{backgroundImage:im(p.img)}} onClick={()=>setModal({t:'photo',p})}><span>{p.cap} · {dm(p.t)}</span></div>)}<div className="add" onClick={addPh}><Ic n="Plus"/></div></div></div></div>}
-    {tab==='chat'&&<div style={{padding:'16px 24px',height:560}}><div className="box" style={{height:'100%',overflow:'hidden'}}>{conv?<ChatPanel conv={conv}/>:<div className="empty">Переписки пока нет<div style={{marginTop:10}}><button className="btn" onClick={()=>act.ensureConv(d.id)}>Начать диалог в {CHN[d.ch]}</button></div></div>}</div></div>}
-    {tab==='hist'&&<div style={{padding:'16px 24px',maxWidth:760}}><div className="box">
+    {tab==='chat'&&<div className="pad" style={{height:560}}><div className="box" style={{height:'100%',overflow:'hidden'}}>{conv?<ChatPanel conv={conv}/>:<div className="empty">Переписки пока нет<div style={{marginTop:10}}><button className="btn" onClick={()=>act.ensureConv(d.id)}>Начать диалог в {CHN[d.ch]}</button></div></div>}</div></div>}
+    {tab==='hist'&&<div className="pad" style={{maxWidth:760}}><div className="box">
       <div style={{padding:12,display:'flex',gap:8,borderBottom:'1px solid var(--line2)'}}><input className="in" placeholder="Комментарий для команды (клиент не видит)…" value={note} onChange={e=>setNote(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&note.trim()){act.note(d.id,note.trim());setNote('')}}}/><button className="btn pr" disabled={!note.trim()} onClick={()=>{act.note(d.id,note.trim());setNote('')}}>Добавить</button></div>
       <div className="feed">{d.hist.map((h,i)=><div className="fi" key={i}><div className="ic"><Ic n={h.ic}/></div><div className="tx"><b>{h.who}</b> {h.tx}<div className="sub">{dlong(h.t)}, {hm(h.t)}</div></div></div>)}</div></div></div>}
   </div></>}
 
 /* ---------- clients ---------- */
 function Clients(){
-  const {S,go,setModal}=useApp();const [q,setQ]=useState('');const [fm,setFm]=useState('');const [open,setOpen]=useState(null);
+  const {S,go,setModal,mob}=useApp();const [q,setQ]=useState('');const [fm,setFm]=useState('');const [open,setOpen]=useState(null);
   const map={};S.deals.forEach(d=>{const c=map[d.cl]||(map[d.cl]={name:d.cl,city:d.city,ch:d.ch,phone:d.phone,m:d.m,deals:[],last:0});c.deals.push(d);c.last=Math.max(c.last,d.upd)});
   const list=Object.values(map).filter(c=>(!fm||c.m===fm)&&(!q||(c.name+' '+c.city+' '+c.phone).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>b.last-a.last);
   const cur=open&&map[open];
@@ -694,11 +754,12 @@ function Clients(){
   <div className="ct">
     <div className="ph"><h1>Клиенты</h1></div>
     <div className="fl" style={{marginTop:12,borderTop:'1px solid var(--line)'}}><span className="srch"><Ic n="Search"/><input placeholder="Имя, город, телефон…" value={q} onChange={e=>setQ(e.target.value)}/></span><Menu label="Менеджер" icon="User" value={fm} onChange={setFm} options={SALES.map(m=>({v:m,l:m,ic:<Av m={m} s={18}/>}))}/></div>
-    <table><thead><tr><th>Клиент</th><th>Канал</th><th>Телефон</th><th>Сделки</th><th>Сумма, ₽</th><th>Последняя машина</th><th>Менеджер</th><th>Активность</th></tr></thead>
+    {mob?<div className="mlist">{list.map(c=><div key={c.name} className="mrow" onClick={()=>setOpen(c.name)}><span className="av" style={{width:36,height:36,background:colorOf(c.name),fontSize:12}}>{ini(c.name)}</span><div style={{flex:1,minWidth:0}}><div className="mt">{c.name}</div><div className="sub">{c.city} · {plural(c.deals.length,'сделка','сделки','сделок')}</div></div><div style={{textAlign:'right'}}><div style={{fontWeight:500,fontVariantNumeric:'tabular-nums'}}>{fmt(c.deals.reduce((a,d)=>a+d.sum,0))}</div><div className="sub">{rel(c.last)}</div></div></div>)}</div>
+    :<table><thead><tr><th>Клиент</th><th>Канал</th><th>Телефон</th><th>Сделки</th><th>Сумма, ₽</th><th>Последняя машина</th><th>Менеджер</th><th>Активность</th></tr></thead>
     <tbody>{list.map(c=>{const ld=c.deals.sort((a,b)=>b.upd-a.upd)[0];return <tr key={c.name} className="cl" onClick={()=>setOpen(c.name)}>
       <td><div className="cm"><span className="av" style={{width:28,height:28,background:colorOf(c.name),fontSize:11}}>{ini(c.name)}</span><div><div style={{fontWeight:500}}>{c.name}</div><div className="sub">{c.city}</div></div></div></td>
       <td>{React.createElement(CHI[c.ch])}</td><td className="sub" style={{color:'var(--t2)'}}>{c.phone}</td><td>{c.deals.length}</td><td style={{fontVariantNumeric:'tabular-nums'}}>{fmt(c.deals.reduce((a,d)=>a+d.sum,0))}</td>
-      <td><span style={{display:'flex',gap:8,alignItems:'center'}}>{short(ld.car)} {ld.y}<Stage s={ld.s}/></span></td><td><Av m={c.m}/></td><td className="sub">{rel(c.last)}</td></tr>})}</tbody></table>
+      <td><span style={{display:'flex',gap:8,alignItems:'center'}}>{short(ld.car)} {ld.y}<Stage s={ld.s}/></span></td><td><Av m={c.m}/></td><td className="sub">{rel(c.last)}</td></tr>})}</tbody></table>}
     <div className="foot"><span>Клиентов: {list.length}</span></div>
   </div>
   {cur&&<><div style={{position:'fixed',inset:0,zIndex:89}} onClick={()=>setOpen(null)}/><div className="drw">
@@ -712,7 +773,7 @@ function Clients(){
 
 /* ---------- documents ---------- */
 function Docs(){
-  const {S,go,setModal}=useApp();const [ty,setTy]=useState('');const [q,setQ]=useState('');
+  const {S,go,setModal,mob}=useApp();const [ty,setTy]=useState('');const [q,setQ]=useState('');
   const all=S.deals.flatMap(d=>d.docs.map(x=>({...x,d})));
   const list=all.filter(x=>(!ty||x.ty===ty)&&(!q||(x.name+' '+x.d.id+' '+x.d.cl+' '+x.d.car).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>b.t-a.t);
   return <>
@@ -721,10 +782,11 @@ function Docs(){
     <div className="ph"><h1>Документы</h1></div>
     <div className="tabs"><a className={ty===''?'on':''} onClick={()=>setTy('')}>Все <span>{all.length}</span></a>{Object.entries(DOCTY).filter(([k])=>all.some(x=>x.ty===k)).map(([k,t])=><a key={k} className={ty===k?'on':''} onClick={()=>setTy(k)}>{t} <span>{all.filter(x=>x.ty===k).length}</span></a>)}</div>
     <div className="fl"><span className="srch"><Ic n="Search"/><input placeholder="Документ, сделка, клиент…" value={q} onChange={e=>setQ(e.target.value)}/></span></div>
-    <table><thead><tr><th>Документ</th><th>Сделка</th><th>Автомобиль</th><th>Клиент</th><th>Загрузил</th><th>Дата</th><th></th></tr></thead>
+    {mob?<div className="mlist">{list.slice(0,80).map(x=><div key={x.id} className="mrow" onClick={()=>setModal({t:'docview',deal:x.d.id,doc:x.id})}><Ic n="FileText" style={{width:20,color:'var(--t3)',flexShrink:0}}/><div style={{flex:1,minWidth:0}}><div className="mt">{x.name}</div><div className="sub" style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{x.d.id} · {short(x.d.car)} · {x.d.cl}</div></div><span className="sub">{dm(x.t)}</span></div>)}</div>
+    :<table><thead><tr><th>Документ</th><th>Сделка</th><th>Автомобиль</th><th>Клиент</th><th>Загрузил</th><th>Дата</th><th></th></tr></thead>
     <tbody>{list.slice(0,80).map(x=><tr key={x.id} className="cl" onClick={()=>setModal({t:'docview',deal:x.d.id,doc:x.id})}>
       <td><span style={{display:'flex',gap:8,alignItems:'center'}}><Ic n="FileText" style={{width:16,color:'var(--t3)'}}/>{x.name}</span></td>
-      <td className="mono"><span className="lnk" style={{fontWeight:500}} onClick={e=>{e.stopPropagation();go('deal/'+x.d.id)}}>{x.d.id}</span></td><td>{short(x.d.car)}, {x.d.y}</td><td>{x.d.cl}</td><td><span style={{display:'flex',gap:6,alignItems:'center'}}><Av m={x.by}/>{x.by}</span></td><td className="sub">{dm(x.t)}</td><td><Ic n="Eye" style={{width:15,color:'var(--t3)'}}/></td></tr>)}</tbody></table>
+      <td className="mono"><span className="lnk" style={{fontWeight:500}} onClick={e=>{e.stopPropagation();go('deal/'+x.d.id)}}>{x.d.id}</span></td><td>{short(x.d.car)}, {x.d.y}</td><td>{x.d.cl}</td><td><span style={{display:'flex',gap:6,alignItems:'center'}}><Av m={x.by}/>{x.by}</span></td><td className="sub">{dm(x.t)}</td><td><Ic n="Eye" style={{width:15,color:'var(--t3)'}}/></td></tr>)}</tbody></table>}
     <div className="foot"><span>Показано {Math.min(80,list.length)} из {list.length}</span></div>
   </div></>}
 
@@ -739,9 +801,9 @@ function Reports(){
   return <>
   <Top crumbs={[['Отчёты']]}><button className="btn" onClick={()=>csv('otchet_menedzhery.csv',['Менеджер','В работе','Сумма в работе ₽','Ждут оплаты','Выдано'],SALES.map(m=>[m,work.filter(d=>d.m===m).length,work.filter(d=>d.m===m).reduce((a,d)=>a+d.sum,0),S.deals.filter(d=>d.m===m&&waiting(d)).length,done.filter(d=>d.m===m).length]))}><Ic n="Download"/>Выгрузить</button></Top>
   <div className="ct"><div className="ph"><h1>Отчёты</h1></div>
-    <div style={{padding:'16px 24px 24px',display:'flex',flexDirection:'column',gap:16}}>
+    <div className="pad" style={{display:'flex',flexDirection:'column',gap:16}}>
       <div className="box kpis"><div><span className="sub">В пути</span><b>{work.length}</b><span className="sub">авто</span></div><div><span className="sub">Сумма в работе</span><b>{(work.reduce((a,d)=>a+d.sum,0)/1e6).toFixed(1).replace('.',',')} млн ₽</b><span className="sub">ждут оплаты: {S.deals.filter(waiting).length}</span></div><div><span className="sub">Первый ответ клиенту</span><b>&lt; 1 мин</b><span className="sub">бот, круглосуточно</span></div><div><span className="sub">От выкупа до выдачи</span><b>{Math.round(done.reduce((a,d)=>a+(d.sd[8]-d.sd[1])/D,0)/Math.max(1,done.length))} дн</b><span className="sub">среднее по выданным</span></div></div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}}>
+      <div className="rg2" style={{display:'grid',gap:16}}>
         <div className="box"><div className="bh">Сделки по этапам <span className="sub">клик открывает список</span></div><div style={{padding:'8px 0'}}>{STG.map(([t],i)=><div className="hb" key={t} onClick={()=>go('deals?s='+i)}><span className="lb">{t}</span><span className="tr"><i style={{width:byS[i]/mx*100+'%'}}/></span><span className="vl">{byS[i]}</span></div>)}</div></div>
         <div style={{display:'flex',flexDirection:'column',gap:16}}>
           <div className="box"><div className="bh">Выдано по месяцам</div><div className="vb">{vals.map((v,i)=><div key={i} className={i===5?'cur':''}><b>{v}</b><i style={{height:v/mv*110}}/><span>{months[i]}</span></div>)}</div></div>
@@ -770,7 +832,7 @@ function Calc({q}){
           <div className="exs"><span className="sub">Примеры:</span>{EXAMPLES.map(([l,u])=><span key={l} className="chip" onClick={()=>{setUrl(u);run(u)}}>{l}</span>)}</div></div>
         {st==='load'&&<div className="box" style={{padding:16,display:'flex',flexDirection:'column',gap:10}}><div className="sub" style={{display:'flex',gap:6,alignItems:'center'}}><Ic n="LoaderCircle" style={{width:14,animation:'rot 1s linear infinite'}}/>Читаю лот: фото, год, объём, цена…</div><div className="skel" style={{width:'60%'}}/><div className="skel" style={{width:'80%'}}/><div className="skel" style={{width:'40%'}}/></div>}
         {c&&st==='ok'&&<div className="box"><div className="bh">Автомобиль <span className="sub">данные из лота, можно поправить</span></div>
-          <div style={{display:'flex',gap:14,padding:14}}><Thumb img={c.img} style={{width:180,height:120,borderRadius:8}}/>
+          <div className="carbox" style={{display:'flex',gap:14,padding:14}}><Thumb img={c.img} style={{width:180,height:120,borderRadius:8}}/>
             <div style={{flex:1}}><div style={{fontWeight:600,fontSize:15}}>{c.car}</div><div className="sub">{c.b} · {c.src}</div>
               <div className="g3" style={{marginTop:12}}>
                 <F l="Год"><input className="in" type="number" value={c.y} onChange={e=>setC({...c,y:+e.target.value})}/></F>
@@ -905,14 +967,16 @@ function Palette({close}){
 }
 
 /* ---------- app ---------- */
+const MQ='(max-width: 820px)';
+function useMobile(){const [m,setM]=useState(()=>matchMedia(MQ).matches);useEffect(()=>{const q=matchMedia(MQ);const f=()=>setM(q.matches);q.addEventListener('change',f);return()=>q.removeEventListener('change',f)},[]);return m}
 function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.v===2&&s.deals&&Date.now()-s.created<12*H)return s}catch(e){}return null}
 function App(){
   const [S,setS]=useState(()=>load()||initState());
   const [route,setRoute]=useState(parseHash());const [toasts,setToasts]=useState([]);const [modal,setModal]=useState(null);const [pal,setPal]=useState(false);const [typing,setTyping]=useState(null);
-  const [,tick]=useState(0);
+  const [,tick]=useState(0);const mob=useMobile();const [nav,setNav]=useState(false);
   useEffect(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}},[S]);
   useEffect(()=>{const f=()=>setRoute(parseHash());addEventListener('hashchange',f);const k=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'||(e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();setPal(p=>!p)}};addEventListener('keydown',k);const iv=setInterval(()=>tick(x=>x+1),30000);return()=>{removeEventListener('hashchange',f);removeEventListener('keydown',k);clearInterval(iv)}},[]);
-  const go=x=>{location.hash=x;setModal(null)};
+  const go=x=>{location.hash=x;setModal(null);setNav(false)};
   const toast=(tx,ic='Check')=>{const id=Math.random();setToasts(t=>[...t,{id,tx,ic}]);setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),3400)};
   const mut=fn=>setS(p=>{const n=structuredClone(p);fn(n);return n});
   const notify=(n,ic,tx,g)=>n.notifs.unshift({t:Date.now(),ic,tx,go:g});
@@ -946,11 +1010,11 @@ function App(){
       toast(`Сделка ${id} создана`,'Plus');return id},
   };
   const reset=()=>{localStorage.removeItem(LS);setS(initState());toast('Демо-данные сброшены','RotateCcw');go('deals')};
-  const ctx={S,go,act,mut,toast,setModal,setPal,typing,reset};
-  const {v,arg,q}=route;const nav=v==='deal'?'deals':v;
+  const ctx={S,go,act,mut,toast,setModal,setPal,typing,reset,mob,nav,setNav};
+  const {v,arg,q}=route;const navKey=v==='deal'?'deals':v;const navOpen=nav;
   const Page={deals:Deals,board:Board,inbox:Inbox,deal:Deal,clients:Clients,docs:Docs,reports:Reports,calc:Calc,tma:TMA}[v]||Deals;
   const key=v+'|'+(v==='inbox'||v==='deal'?'':arg||'')+'|'+(v==='deal'?arg:'')+'|'+JSON.stringify(q);
-  return <Ctx.Provider value={ctx}><div className="app"><Sidebar v={nav}/><div className="mn"><Page key={key} arg={arg} q={q}/></div></div>
+  return <Ctx.Provider value={ctx}><div className="app">{navOpen&&<div className="sbk" onClick={()=>setNav(false)}/>}<Sidebar v={navKey}/><div className="mn"><Page key={key} arg={arg} q={q}/></div></div>
     {modal&&modal.t==='newdeal'&&<NewDeal init={modal.init} conv={modal.conv} close={()=>setModal(null)}/>}
     {modal&&(modal.t==='doc'||modal.t==='bl')&&<DocUpload deal={modal.deal} bl={modal.t==='bl'} close={()=>setModal(null)}/>}
     {modal&&modal.t==='docview'&&<DocView deal={modal.deal} doc={modal.doc} close={()=>setModal(null)}/>}
